@@ -1,0 +1,82 @@
+
+
+\lettrine[lines=3]{T}{his} thesis advances a principled understanding of the \textbf{principles of Lipschitz continuity in neural networks} from a \textbf{complementary dichotomy of perspectives}: an \textbf{internal} perspective --- focusing on the temporal evolution of Lipschitz continuity in neural networks during training (\ie, \textbf{Training Dynamics}); and an \textbf{external} perspective --- investigating how Lipschitz continuity modulates the behavior of neural networks with respect to features in the input data, particularly its role in governing frequency signal propagation (\ie, \textbf{Modulation of Frequency Signal Propagation}).
+
+The inquiry thus is guided by three primary research questions (RQs) framed within a structured approach: (RQ1) \textbf{State of Knowledge} --- what is the state of knowledge of Lipschitz continuity in deep learning? (RQ2) \textbf{Training Dynamics} --- how does Lipschitz continuity of neural networks evolve over time during training? (RQ3) \textbf{Modulation of Frequency Signal Propagation} --- how does Lipschitz continuity modulate the frequency signal propagation in neural networks, and how does this help us understand the global robustness of image models? Each primary research question gives rise to a set of secondary research questions (SRQs), addressed across one or two dedicated chapters. The research was conducted cumulatively during the Ph.D. training. This thesis compiles and presents a selection of research articles --- either published or under review as of the submission date --- into a \underline{\textbf{self-contained}}, \underline{\textbf{modular}}, \underline{\textbf{coherent}}, \underline{\textbf{monograph-style}} presentation format, all centered on the principles of Lipschitz continuity in neural networks.
+
+
+In response to these research questions, in Chapter~\ref{chapter:literature_review}, this thesis first consolidates the existing state of knowledge of Lipschitz continuity in deep learning through a comprehensive literature review. In Chapter~\ref{chapter:perturbation_analysis}--\ref{chapter:optimization_induced_dynamics}, it then develops a stochastic dynamic framework for analyzing Lipschitz continuity during training by drawing on tools from operator theory, perturbation analysis, and high-dimensional stochastic differential equations (SDEs). Finally, in Chapter~\ref{chapter:fourier_analysis_of_lipschitz_continuity}, it conducts a Fourier-theoretic analysis to examine how Lipschitz continuity governs the modulation of frequency-domain signals in neural networks. Additionally, in Chapter~\ref{chapter:interpreting_global_robustness}, the thesis introduces an interpretability perspective by linking frequency-domain perturbations to global robustness through the underpinning lens of Lipschitz continuity. In doing so, it establishes a mathematically rigorous and conceptually unified understanding of Lipschitz continuity in deep learning, moving beyond the prevailing static and regularization-focused views in the literature.
+
+
+
+
+
+
+
+
+\section{Research Summary}
+
+% RQ1
+\paragraph{(RQ1) State of Knowledge.} (RQ1) gives rise to two secondary research questions: (SRQ1) \textbf{Theoretical Foundations} --- what are the theoretical foundations of Lipschitz continuity in deep learning? (SRQ2) \textbf{Regularization Mechanism} --- how does Lipschitz continuity serve as a regularization mechanism for improving robustness and generalization capabilities in deep learning? 
+
+\begin{enumerate}[label={}, left=1em]
+    \item \textbf{Contributions of Addressing (SRQ1) and (SRQ2).} To address (SRQ1) and (SRQ2), Chapter~\ref{chapter:literature_review} presents a comprehensive literature review that synthesizes theoretical foundations, estimation methods, regularization approaches, and certifiable robustness. This chapter consolidates existing knowledge of Lipschitz continuity in deep learning, and provides a background for the research.
+\end{enumerate}
+
+
+
+% RQ2
+\paragraph{(RQ2) Training Dynamics.} (RQ2) gives rise to two secondary research questions: (SRQ3) \textbf{Parameter Space Perturbation} --- how do the spectral properties (\ie, singular values) of parameter matrices change in training? (SRQ4) \textbf{Stochastic Dynamic Analysis of Lipschitz Continuity} --- how does Lipschitz continuity evolve over time during training in neural networks?
+
+\begin{enumerate}[label={}, left=1em]
+    \item \textbf{Contributions of Addressing (SRQ3).} To address (SRQ3), Chapter~\ref{chapter:perturbation_analysis} develops an operator-theoretic framework for analyzing spectral variations in parameter matrices during optimization, enabling stochastic analysis of their spectral properties. As a direct corollary, this framework yields an explicit analytic formulation of the operator-norm Hessian of rectangular matrices. 
+    %In Chapter~\ref{chapter:optimization_induced_dynamics}, it serves as a foundation for the stochastic dynamic analysis of the temporal evolution of Lipschitz continuity using stochastic differential equations (SDEs). %To the best of our knowledge, this constitutes the first rigorous and formal analytic framework for deriving arbitrary-order Fr\'echet derivatives of rectangular matrices. It also paves the way for a principled treatment of parameter perturbations during deep learning training.
+
+    \item \textbf{Contributions of Addressing (SRQ4).} To address (SRQ4), building on the foundations laid in Chapter~\ref{chapter:perturbation_analysis}, Chapter~\ref{chapter:optimization_induced_dynamics} establishes a rigorous theoretical framework for analyzing the dynamics of Lipschitz continuity using a system of stochastic differential equations (SDEs), applying It\^o's lemma to derive analytical expressions for the temporal evolution of Lipschitz bounds. These results reveal three fundamental driving factors governing the dynamics of Lipschitz continuity in neural networks:
+    \begin{enumerate}[label=(\roman*)]
+        \item the projection of gradient
+flows, induced by the optimization dynamics, onto the operator-norm Jacobian of parameter matrices;
+    
+        \item the projection of gradient noise, arising from the randomness in mini-batch sampling, onto the operator-norm Jacobian; 
+    
+        \item the projection of the gradient noise onto the operator-norm Hessian of parameter matrices.
+
+    \end{enumerate}
+
+    The theoretical framework is validated through numerical experiments with multiple regularization configurations. Furthermore, our theoretical framework sheds light on how noisy supervision, parameter initialization, batch size, and mini-batch sampling trajectories, among other factors, shape the evolution of the Lipschitz continuity of neural networks. To the best of our knowledge, it is the first theoretical framework rigorously analyzing the temporal evolution of Lipschitz continuity of neural networks during training. 
+        
+\end{enumerate}
+
+
+% RQ3
+\paragraph{(RQ3) Modulation of Frequency Signal Propagation.} (RQ3) gives rise to two secondary research questions: (SRQ5) \textbf{Fourier Analysis of Lipschitz Continuity} --- how does Lipschitz continuity modulate frequency signal propagation in image models? (SRQ6) \textbf{Interpreting Global Robustness} --- how can global robustness be explained through the lens of spectral bias in Lipschitz continuity?
+
+
+\begin{enumerate}[label={}, left=1em]
+
+    \item \textbf{Contributions of Addressing (SRQ5).} To address (SRQ5), Chapter~\ref{chapter:fourier_analysis_of_lipschitz_continuity} presents a Fourier-theoretic analysis of Lipschitz continuity, drawing on tools from harmonic analysis, information theory, and Shapley value theory, supported by analytical derivations and verification examples. To complement the theoretical findings, we also provide empirical studies investigating the relationship between Lipschitz continuity and frequency-domain features.
+
+    The analysis begins with a spectral decomposition of the Lipschitz continuity bound, revealing a \textbf{spectral bias}: \textbf{high-frequency components contribute disproportionately to the Lipschitz constant}, amplified by the frequency $\ell_2$-norm. This result is consistent with empirical observations, showing that high-frequency signals tend to increase the Lipschitz constants of neural networks during training.
+
+    Furthermore, we derive a frequency-domain perturbation bound, showing that the functional perturbation caused by frequency-domain input perturbation is approximately bounded above by the spectral contribution of the Lipschitz continuity decomposition. As a direct corollary, we demonstrate that the variational mutual information between classifier outputs and labels --- under frequency-domain input perturbations --- is also upper bounded by this spectral contribution. \textbf{These results reveals how Lipschitz continuity modulates feature propagation in the frequency domain}.
+    
+    %Finally, the theoretical results in this chapter lay the foundation for the interpretability analysis in Chapter~\ref{chapter:interpreting_global_robustness}, where global robustness is examined via frequency perturbations. The methodology in that chapter can be interpreted as measuring a \textbf{proxy of the spectral decomposition of Lipschitz continuity of neural networks} --- an NP-hard quantity to compute directly.
+    
+
+
+    \item \textbf{Contributions of Addressing (SRQ6).} To address (SRQ6), Chapter~\ref{chapter:interpreting_global_robustness}, building on the theoretical framework developed in Chapter~\ref{chapter:fourier_analysis_of_lipschitz_continuity}, proposes a method for quantifying the global robustness of image classifiers. This method leverages Shapley value theory to measure the predictive importance of frequency components in input signals.
+
+    The empirical results reveal that the importance of frequency components --- quantified via Shapley values --- aligns with model sensitivity under a variety of perturbation sources, including corruptions and adversarial attacks. These correlations support the hypothesis that certain frequency bands disproportionately influence predictive robustness. Together, these findings reinforce the theoretical results and demonstrate that frequency-domain analysis offers a principled and interpretable approach for evaluating the global robustness of deep learning models.
+    
+\end{enumerate}
+
+
+
+\section{Closing Remarks}
+
+
+In conclusion, this thesis establishes both theoretical and empirical foundations for understanding the \textbf{principles of Lipschitz continuity} in neural networks. Guided by three primary research questions, it advances our understanding of how Lipschitz continuity evolves over time during training, how it modulates frequency signal propagation, and how it can be used to interpret the global robustness of deep learning models.
+
+
+
+%To the best of our knowledge, Chapter~\ref{chapter:optimization_induced_dynamics} establishes the \underline{\textbf{first theoretical framework}} for modeling the temporal evolution of Lipschitz continuity in neural networks through a system of stochastic differential equations (SDEs), marking a central contribution of this thesis. Building on the analytic operator-norm Hessian formulation developed in Chapter~\ref{chapter:perturbation_analysis} and the theory of matrix-valued SDEs, this framework rigorously characterizes how Lipschitz properties evolve during training, and is supported by numerical validation. In doing so, it not only provides novel theoretical insights but also lays a strong foundation for future research into robust and interpretable deep learning systems.

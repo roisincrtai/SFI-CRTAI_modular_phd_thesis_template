@@ -1,0 +1,19 @@
+\section{Introduction}
+
+
+% Introduction to robustness and Lipschitz continuity.
+\lettrine[lines=3]{R}{ecent} advancements in deep learning have led to models that excel across a broad range of domains, from vision to language. Their vulnerability to input perturbations remains a significant challenge for establishing trustworthy learning systems \citep{szegedy2013intriguing,goodfellow2014explaining,mkadry2017towards}. Lipschitz continuity (Definition~\ref{def:lipschitz_definition}) measures the worst-case sensitivity of the output of a network to small input perturbations. Furthermore, several fundamental properties, including robustness to perturbation \citep{luo2024interpreting} and generalization capability, are closely linked to network Lipschitz continuity \citep{shalev2014understanding,bartlett2017spectrally,yin2019rademacher,zhang2021understanding}. Networks with lower Lipschitz constants tend to be more resilient to input perturbations (\eg~adversarial perturbations) and exhibit improved generalization capabilities \citep{zhang2022rethinking,fazlyab2023certified,khromov2024some}. 
+
+
+\begin{definition}[Globally $K$-Lipschitz Continuous \citep{tao2006analysis,yosida2012functional}]
+\label{def:lipschitz_definition}
+Let $f: X \mapsto Y$ be a function, where $X \subseteq \mathbb{R}^d$ and $Y \subseteq \mathbb{R}^c$. The function $f$ is said to be \emph{globally $K$-Lipschitz continuous} if there exists a constant $K > 0$ such that:
+\begin{equation}
+    \|f(u) - f(v)\|_2 \leq K \|u - v\|_2, \quad \forall\, u, v \in X
+\end{equation}
+upper-bounds the function $f$.
+\end{definition}
+
+
+\section{Conclusions}
+xxx

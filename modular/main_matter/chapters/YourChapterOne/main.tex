@@ -1,0 +1,39 @@
+\documentclass[../../../thesis_main.tex]{subfiles}
+
+\begin{document}
+
+\chapter{Operator-Theoretic Perturbation Analysis}
+\label{chapter:perturbation_analysis}
+
+
+{
+\noindent\textbf{Copyright Disclaimer}. This chapter includes content adapted from the following article:
+\begin{enumerate}[itemsep=0em,topsep=0em,label=(\roman*)]
+  \item \fullcite{luo2025spectralvariation}
+\end{enumerate}
+\noindent Portions of the content are reused verbatim or with minor edits, in accordance with institutional guidelines and the policies of the relevant publishers. Permission from all co-authors has been obtained.
+}
+
+\chapterline
+
+{
+\noindent\textbf{Guiding Research Question.} This chapter addresses the secondary research question \textbf{(SRQ3) Parameter Space Perturbation}, in service of the primary research question --- \textbf{(RQ2) Training Dynamics}. Using tools from operator theory and perturbation theory, it establishes a theoretical framework for analytically analyzing perturbations in matrices. In the next chapter, the analytic operator-norm Hessian formulation enables further theoretical analysis of the temporal evolution of Lipschitz continuity in neural networks. 
+
+\noindent\textbf{Reproducibility.}~~\url{https://github.com/roisincrtai/highorder_spectral_variation_analysis}
+}
+
+\begin{chapterabstract}
+Higher-order derivatives of singular values in real rectangular matrices arise naturally in both numerical simulation and theoretical analysis, with applications in areas such as statistical physics and optimization in deep learning. Deriving closed-form expressions beyond first order has remained a difficult problem within classical matrix analysis, and no general framework has been available. To address this gap, we present an operator-theoretic framework that extends Kato's analytic perturbation theory from self-adjoint operators to real rectangular matrices, thereby yielding general $n$-th order Fr\'echet derivatives of singular values. As a special case, we obtain a closed-form Kronecker-product representation of the singular-value Hessian, not previously found in the literature. This framework bridges abstract perturbation theory with matrix analysis and provides a systematic tool for higher-order spectral analysis.
+\end{chapterabstract}
+
+\input{text}
+
+
+
+% \newpage
+% \begin{subappendices}
+% \section{Appendix}
+% \input{appendix}
+% \end{subappendices}
+
+\end{document}

@@ -1,0 +1,80 @@
+\documentclass[a4paper,12pt,headinclude,footinclude]{book}
+
+
+
+
+%%
+%% List chapter folders in reading order. Keep the percent signs to suppress line breaks.
+%%
+\newcommand{\chapterfolders}{
+  Introduction,%
+  Background,%
+  YourChapterOne,%
+  YourChapterTwo,%
+  YourChapterThree,%
+  Conclusions%
+}%
+
+
+\input{thesis_packages} % Load packages and formatting settings.
+
+
+% Set the title, author and submission date here.
+\title{Your Ph.D. thesis title}
+\author{Author}
+\date{September, 2025}
+%\date{\today}
+
+
+
+\begin{document}
+
+
+\include{front_matter/title_page}
+\include{front_matter/examiners}
+\include{front_matter/citation}
+\include{front_matter/frontispiece}
+\include{front_matter/thesis_guidelines}
+
+\frontmatter
+\include{front_matter/epigraph}
+\include{front_matter/acknowledgements}
+\include{front_matter/funding}
+\include{front_matter/abstract}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\listoftheorems[ignoreall, numwidth=3.5em, onlynamed={theorem},title=List of Theorems]
+\listoftheorems[ignoreall, numwidth=3.5em, onlynamed={lemma},title=List of Lemmas]
+\listoftheorems[ignoreall, numwidth=3.5em, onlynamed={proposition},title=List of Propositions]
+\listoftheorems[ignoreall, numwidth=3.5em, onlynamed={definition},title=List of Definitions]
+
+
+\include{front_matter/declaration}
+\include{front_matter/list_of_publication}
+
+
+\mainmatter
+%\include{front_matter/abstract}
+\include{main_matter/chapters/Nomenclatures}
+\printnomenclature
+
+%%
+%% Load each chapter from its folder.
+%%
+\foreach \folder in \chapterfolders {%
+  \subfile{main_matter/chapters/\folder/main}%
+}% Suppress the space at the end of the line.
+
+
+
+% \begin{appendices}
+%   %\include{main_matter/appendices/proofs}
+% \end{appendices}
+
+\backmatter
+\include{back_matter/bibliography}
+
+\end{document}

@@ -1,0 +1,21 @@
+\clearpage
+\addcontentsline{toc}{chapter}{Bibliography}
+
+
+\makeatletter
+  % Bibliography files
+  % List the back matter databases first, then append each chapter database.
+  \def\thesisbibfiles{%
+    back_matter/compiled_publications,%
+    back_matter/noncompiled_publications%
+  }%
+  \foreach \folder in \chapterfolders {%
+    \xdef\thesisbibfiles{%
+      \thesisbibfiles,%
+      main_matter/chapters/\folder/references%
+    }%
+  }%
+
+\makeatother
+
+\bibliography{\thesisbibfiles}

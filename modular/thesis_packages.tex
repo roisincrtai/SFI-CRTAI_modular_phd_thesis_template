@@ -1,0 +1,461 @@
+
+
+
+% Suppress warnings about repeated hyperref options.
+\usepackage{silence}
+\WarningFilter{hyperref}{Option `hyperfootnotes'}
+\WarningFilter{hyperref}{Option `pdfpagelabels'}
+
+
+\PassOptionsToPackage{
+    %colorlinks, % Pass link options to hyperref.
+    %colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue,
+    pdftitle=Principles of Lipschitz continuity in neural networks,
+    pdfauthor=Author,
+    pdfkeywords=Optimization-Induced~Dynamics;~Lipschitz Continuity;~Optimization~Dynamics;~Theory~for~Robustness;~Robustness;~Trustworthy~Deep~Learning;~Deep~Learning
+    }{hyperref}
+
+
+% classicthesis loads hyperref.
+%\usepackage[colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue]{hyperref}
+
+
+% Document packages and settings
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+%\usepackage{CJKutf8} % Chinese, Japanese and Korean text
+
+
+\usepackage[intoc, english]{nomencl}
+\usepackage{etoolbox}
+\makenomenclature
+
+\usepackage{nameref}
+
+
+
+
+
+\usepackage[english]{babel}
+\usepackage[hyphens]{url}
+%\usepackage{xurl}
+
+\usepackage{setspace}
+\usepackage{graphicx}
+
+
+
+\usepackage{calc}
+\usepackage{csquotes}
+\usepackage{titling}
+\usepackage[inline]{enumitem}
+\usepackage[toc,page]{appendix}
+
+\usepackage{multirow}
+\usepackage{multicol}
+
+\usepackage[
+  algoruled,
+  nofillcomment,
+  algochapter,
+]{algorithm2e}
+
+\usepackage{booktabs}
+
+\usepackage{array}
+\usepackage{arydshln}  % for dashed lines (\hdashline, \cdashline)
+
+\usepackage{caption}
+\usepackage{siunitx}
+\usepackage{scrextend}
+
+\usepackage[
+  %ruled,
+  %linesnumbered,
+  eulerchapternumbers,
+  eulermath, % Euler math fonts.
+  subfig,
+  beramono,
+  pdfspacing,
+  floatperchapter,
+  dottedtoc
+]{classicthesis}
+
+% Number headings through \subsubsection and list them in the contents.
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+
+
+\usepackage{times} % Use a Times-style text font.
+
+
+% https://www.universityofgalway.ie/media/graduatestudies/files/writingascientificstylethesis/writing_a_scientific_thesis.pdf
+
+\usepackage{arsclassica}
+\usepackage[  % Set the page margins.
+  left=3cm,
+  right=3cm,
+  top=3cm,
+  bottom=3cm,
+  heightrounded,
+]{geometry}
+
+
+%%
+%% \label and \nameref for chapter
+%%
+
+
+
+%%
+%% Chapter title settings
+%%
+\addto\extrasenglish{
+  \def\chapterautorefname{Chapter}
+}
+
+\titlespacing*{\chapter}{0pt}{0pt}{1em}
+
+
+
+
+
+
+\usepackage{subfig}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{subfloat}
+
+\usepackage{import}
+\usepackage{float}
+\usepackage{float}
+\usepackage{multirow}
+
+\usepackage{lscape}
+\usepackage{listings}
+\usepackage{rotating}
+\usepackage{tabularx}
+
+\usepackage{ragged2e}
+
+\usepackage{epigraph}
+\renewcommand{\epigraphsize}{\Large}
+\setlength\epigraphwidth{.75\textwidth}
+
+\usepackage{listings}
+\usepackage[table,xcdraw]{xcolor}
+\usepackage{colortbl}
+\usepackage{float}
+\usepackage{tabularx}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm} % Theorem and proof environments
+\usepackage{mathabx}
+\usepackage{bbm}
+\usepackage{acronym}
+\usepackage{mathrsfs}
+\usepackage{physics}
+\usepackage{xfrac}
+\usepackage{thmtools}
+
+
+
+
+\usepackage{extarrows}
+
+\usepackage{bbold}
+\usepackage{cases}
+\usepackage{empheq}
+
+
+\usepackage{lettrine}
+\renewcommand{\LettrineFontHook}{\color[gray]{0.5}}
+
+\usepackage{calligra} % Calligraphic lettering
+
+%
+% TikZ
+%
+
+\usepackage{tikz}
+\usetikzlibrary{positioning,shapes.geometric,arrows.meta}
+
+\usepackage{mdframed}
+\usepackage{pgf} % or tikz
+\usetikzlibrary{calc}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=newest}
+
+\usetikzlibrary{calc,backgrounds,mindmap,decorations.markings,intersections}
+\usetikzlibrary{shapes, shadows, arrows, positioning}
+\usetikzlibrary{arrows.meta}
+\usetikzlibrary{shadows.blur}
+\usetikzlibrary{trees, shadows.blur, calc, decorations.pathreplacing}
+
+\usetikzlibrary{decorations.pathmorphing,decorations.pathreplacing,calc,positioning}
+\usetikzlibrary{patterns} 
+
+
+
+% Define a list with tree branches.
+\makeatletter
+    \newlist{treelist}{itemize}{5}
+    \setlist[treelist]{label=\treelist@label}
+
+    \tikzset{treelist line/.style={thick, line cap=round, rounded corners}}
+    \def\treelist@label{%
+        \begin{tikzpicture}[remember picture, baseline={([yshift=-.6ex] treelist-bullet-\the\enit@depth.center)}]
+            \draw [treelist line] (0, 0) -- node (treelist-bullet-\the\enit@depth) {} ++(.5em, 0);
+        \end{tikzpicture}%
+        \ifnum\enit@depth>1
+            \tikz[remember picture, overlay] \draw [treelist line] (treelist-bullet-\the\numexpr\enit@depth-1\relax.center) |- (treelist-bullet-\the\enit@depth.center);%
+        \fi
+    }
+\makeatother
+
+%\usepackage{dirtree}
+\usepackage{forest}
+
+\usepackage{adjustbox}
+
+% Define a box for the suggested citation.
+\usepackage[most]{tcolorbox}
+\newtcolorbox{citebox}{
+  breakable,
+  enhanced,
+  frame hidden,
+  interior hidden,
+  size=minimal,
+  left skip=8pt,
+  borderline west={2pt}{-8pt}{lightgray}
+}
+
+% \newtcolorbox[auto counter]{overarchinginquiry}[1][]{
+%     colback=white, 
+%     colframe=black,
+%     fonttitle=\bfseries\sffamily, 
+%     colbacktitle=white,
+%     enhanced,
+%     coltitle=black,
+%     top=4mm,
+%     boxed title style={colframe=white},
+%     attach boxed title to top center={xshift=-4cm,yshift=-3mm},
+%     title=Overarching Inquiry \thetcbcounter,#1}
+
+\newtcolorbox{questionbox}[1]{
+    lower separated=true,
+    boxrule=0.5pt,
+    colback=white,
+    colframe=black,
+    coltitle=black,
+    top=4mm,
+    enhanced,
+    sharp corners,
+    halign=left,
+    boxed title style={colframe=white,colback=white,left=3pt,right=3pt},
+    attach boxed title to top left={xshift=0.25cm,yshift=-3.5mm},
+    title=\textbf{\scriptsize\textsc{#1}}
+    %\scriptsize\textsc{Overarching Inquiry}
+}
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% THEOREMS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{property}[theorem]{Property}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{mynewproof}[theorem]{Proof}
+\newtheorem{proofpart}{Part}[theorem]
+
+
+
+
+
+\usepackage[round]{natbib}
+\bibliographystyle{unsrtnat}
+%\bibliographystyle{apalike}
+
+
+
+
+\usepackage{etoolbox} % Required for conditional checks
+\usepackage{bibentry} % Enables full citations in text
+
+% Initialize bibliography for full citations
+\nobibliography*
+
+% Define \fullcite for full references in the text.
+\newcommand{\fullcite}[1]{%
+  \begingroup
+    \nocite{#1}% Ensure the citation is included
+    \renewcommand{\bibname}{} % Hide bibliography header if needed
+    \bibentry{#1} % Extracts full citation
+  \endgroup
+}
+
+
+\newcommand\blfootnote[1]{%
+  \begingroup
+  \renewcommand\thefootnote{}\footnote{#1}%
+  \addtocounter{footnote}{-1}%
+  \endgroup
+}
+
+
+\usepackage{xspace}
+
+% \DeclareRobustCommand{\ie}{\emph{i.e.}\xspace}
+% \DeclareRobustCommand{\eg}{\emph{e.g.}\xspace}
+% \DeclareRobustCommand{\etc}{\emph{etc.}\xspace}
+
+% Capitalised forms for the start of a sentence
+% \DeclareRobustCommand{\Ie}{\emph{I.e.}\xspace}
+% \DeclareRobustCommand{\Eg}{\emph{E.g.}\xspace}
+
+\newcommand{\ie}{\emph{i.e.}\xspace}
+\newcommand{\eg}{\emph{e.g.}\xspace}
+\newcommand{\etc}{etc}
+\newcommand{\etal}{\emph{et al.}}
+
+
+% Custom commands
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\vecop}{\mathrm{vec}}
+\newcommand{\dom}{\mathrm{dom}}
+\newcommand{\codom}{\mathrm{codom}}
+
+
+
+\usepackage{titlesec} % Format section headings.
+\usepackage{changepage} % Adjust the margins of chapter abstracts.
+\usepackage{sectsty} % Section heading styles
+
+
+\newenvironment{chapterabstract}{
+  \section*{\centering\MakeUppercase{Abstract}}
+  %\medskip
+  \addcontentsline{toc}{section}{Abstract} % add to TOC
+  \begin{adjustwidth}{1.5cm}{1.5cm} 
+  %\small
+}{
+  \end{adjustwidth}
+}
+
+
+% Optional decorative chapter separator
+\usepackage[object=vectorian]{pgfornament}
+
+% \newcommand{\chapterline}{%
+%   \begin{center}
+%    %\rule{0.7\textwidth}{1pt}
+%    %\pgfornament[scale=0.3]{85} 
+%    \pgfornament[scale=0.4]{88}
+%   \end{center}
+% }
+
+\newcommand{\chapterline}{}
+
+\def\app#1#2{%
+  \mathrel{%
+    \setbox0=\hbox{$#1\sim$}%
+    \setbox2=\hbox{%
+      \rlap{\hbox{$#1\propto$}}%
+      \lower1.1\ht0\box0%
+    }%
+    \raise0.25\ht2\box2%
+  }%
+}
+\def\approxprop{\mathpalette\app\relax}
+
+
+\input{thesis_filesearchpath} % Set the input and graphics search paths.
+\usepackage{subfiles} % Best loaded last in the preamble
+
+
+
+% To compile selected \include files, use their paths without the .tex extension.
+% \includeonly{front_matter/abstract,front_matter/declaration}
+
+
+% Set the footer height.
+\setlength{\footheight}{0.8cm}
+
+
+% Set paragraph indentation and spacing.
+\setlength{\parindent}{0pt}     % No indentation
+\setlength{\parskip}{0.75em}       % Space between paragraphs
+
+% Allow long chapter titles to wrap.
+\renewcommand\formatchapter[1]{
+  \setbox0=\hbox{\chapterNumber\thechapter\hspace{10pt}\vline\ }
+  \begin{minipage}[t]{\dimexpr\linewidth-\wd0\relax}
+  \raggedright\spacedallcaps{#1}
+  \end{minipage}
+}
+
+% Use the active quotation marks for display quotations.
+\renewcommand{\mkbegdispquote}[2]{\openautoquote}
+\renewcommand{\mkenddispquote}[2]{\closeautoquote#1#2}
+
+
+% Optional commands for highlighting notes and reminders
+%\newcommand{\TODO}[1]{\textbf{\color{red}{[TODO: #1]}}}
+% \newcommand{\NOTE}[1]{\textbf{\color{blue}{[NOTE: #1]}}}
+
+% Enumeration styles
+\SetEnumitemKey{inline}{
+  label=(\arabic*)
+}
+
+\SetEnumitemKey{research-questions}{
+  label=\textbf{(RQ\arabic*)},
+  ref=(RQ\arabic*),
+  leftmargin=\widthof{\textbf{(RQ0)}}+\labelsep
+}
+
+
+\SetEnumitemKey{secondary-research-questions}{
+  label=\textbf{(SRQ\arabic*)},
+  ref=(SRQ\arabic*),
+  leftmargin=\widthof{\textbf{(SRQ0)}}+\labelsep
+}
+
+% \SetEnumitemKey{hypotheses}{
+%   label=\textbf{(H\arabic*)},
+%   ref=(H\arabic*),
+%   leftmargin=\widthof{\textbf{(H0)}}+\labelsep
+% }
+
+\SetEnumitemKey{noindent}{
+  leftmargin=*
+}
+
+% Use one-and-a-half line spacing.
+\onehalfspacing
+%\doublespacing
+
+
+
+
+
+
+
+

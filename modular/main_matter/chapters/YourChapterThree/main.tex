@@ -1,0 +1,38 @@
+\documentclass[../../../thesis_main.tex]{subfiles}
+
+\begin{document}
+
+\chapter{Fourier Analysis of Lipschitz Continuity}
+\label{chapter:fourier_analysis_of_lipschitz_continuity}
+
+
+{
+\noindent\textbf{Guiding Research Question.} This chapter explores the relationship between frequency-domain features, robustness, and Lipschitz continuity. It addresses the secondary research question \textbf{(SRQ5) Fourier Analysis of Lipschitz Continuity}, in service of the primary research question --- \textbf{(RQ3) Modulation of Frequency Signal Propagation}. Using tools from Fourier analysis, information theory, and Shapley value theory, the chapter first establishes a frequency-domain upper bound on the Lipschitz continuity of neural networks. It then analyzes how input-space frequency perturbations are modulated by this bound. As a direct corollary, it is shown that the variational mutual information induced by frequency perturbations is bounded above by spectral contributions to Lipschitz continuity. As a complement to the theory, empirical studies are also presented to support the connection between frequency-domain perturbations and Lipschitz continuity during training.
+
+\noindent\textbf{Notes}. Theoretical claims appear in the main text only when supported by numerical experiments, while purely theoretical analyses are compiled in the appendix. This chapter also serves as a conceptual transition to the next chapter, which interprets global robustness of image classifiers using Shapley value theory to quantify the effects of frequency-domain perturbations.
+
+\noindent\textbf{Reproducibility.}~~\url{https://anonymous.4open.science/r/lipschitz_fourier_analysis-DCF2/}
+
+}
+
+
+%\chapterline
+
+
+%% Include only results verified by experiments.
+
+\begin{chapterabstract}
+Lipschitz continuity plays a central role in understanding the robustness and generalization of neural networks. In this work, we investigate how Lipschitz properties interact with the frequency structure of data. We begin with a theoretical analysis, showing that the global Lipschitz constant can be decomposed as an integral over frequency-specific contributions, revealing how Lipschitz continuity modulates frequency signal propagation. We further demonstrate that perturbing input frequencies leads to bounded changes in mutual information, where the bounds are determined by local spectral Lipschitz coefficients. Complementing this, we provide an empirical analysis that examines the relationship between frequency structures and Lipschitz continuity. Our experiments show that training on high-frequency signals results in larger Lipschitz constants and sharper loss landscapes, which correlate with reduced robustness and generalization. These findings bridge the gap between frequency-domain analysis and learning dynamics, offering new tools to interpret model behavior through spectral properties.
+\end{chapterabstract}
+
+
+\input{text}
+
+\newpage
+\begin{subappendices}
+\section{Appendix}
+\input{appendix.tex}
+\end{subappendices}
+
+
+\end{document}

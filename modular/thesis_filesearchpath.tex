@@ -1,0 +1,47 @@
+\usepackage{pgffor} % for \foreach
+\usepackage{graphicx}
+
+
+%%
+%% Set the graphics search path for \includegraphics.
+%%
+\makeatletter
+\def\thesisgraphicpaths{
+  {./}%
+  {./logo/}%
+}%
+
+% Search the plots directory in each chapter.
+\foreach \folder in \chapterfolders {
+  \xdef\thesisgraphicpaths{%
+   \thesisgraphicpaths%
+   {./main_matter/chapters/\folder/plots/}%
+  }%
+}
+
+\graphicspath{\thesisgraphicpaths}
+\makeatother%
+
+
+%%
+%% Set the search path for \input.
+%%
+\def\thesisinputpaths{
+  {./}%
+  {./tikz/}%
+}%
+
+% Include each chapter folder and its TikZ directory.
+\foreach \folder in \chapterfolders {%
+  \xdef\thesisinputpaths{%
+  \thesisinputpaths%
+  {./main_matter/chapters/\folder/}
+  {./main_matter/chapters/\folder/tikz/}%
+  }% end of \xdef
+}% End of \foreach
+
+\makeatletter % Allow @ in command names.
+  % Register the search path with LaTeX.
+  \def\input@path{\thesisinputpaths}%
+\makeatother%
+
