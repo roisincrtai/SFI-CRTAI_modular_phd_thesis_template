@@ -1,0 +1,87 @@
+\begin{titlepage}
+
+\thispagestyle{empty}
+
+    \begin{center}
+
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{0pt}
+
+    % --- Top block: logos ---
+    \begin{tabular}{
+        >{\raggedleft\arraybackslash}m{0.2\linewidth} % University logo
+        @{\hspace{0.03\linewidth}} % Space between logos
+        >{\raggedright\arraybackslash}m{0.3\linewidth} % Programme logo
+    }
+        % Place the logos side by side.
+        % \includegraphics[trim={3.5cm 8cm 3.5cm 0cm},clip,width=1\linewidth]{logo/University_Of_Galway_Logo__Negative_Portrait.png}
+        \includegraphics[trim={3.5cm 8cm 3.5cm 0cm},clip,width=1\linewidth]{logo/University_Of_Galway_Logo__Negative_Portrait.eps}
+        &
+        %\includegraphics[width=1\linewidth]{logo/crtai_logo.png}
+        \includegraphics[width=1\linewidth]{logo/CRTAI-Logo-reversed_filled.eps}
+    \end{tabular}
+    
+
+    % Distribute the remaining vertical space.
+    \vspace*{\stretch{1}}
+
+    % --- Title/author ---
+    {\huge \textbf{\thetitle}\par}
+    %{\sffamily \bfseries \selectfont \huge \singlespacing \thetitle \par}
+    
+    \vspace{0.5\baselineskip}
+    {\large by\par}
+    \vspace{0.25\baselineskip}
+    {\large \theauthor\par}
+
+    \vspace*{\stretch{1}}
+
+    % --- Degree/affiliations ---
+    {\large \textbf{A thesis presented in fulfillment of the requirements for the degree of Doctor of Philosophy}\par}
+
+    \vspace{0.5\baselineskip}
+    {\large at \par}
+
+    \vspace{0.5\baselineskip}
+    {\large
+        Ollscoil na Gaillimhe\\
+        University of Galway\\
+        Ireland
+    \par}
+
+    \vspace{0.5\baselineskip}
+    {\large and \par}
+    \vspace{0.5\baselineskip}
+    
+    {\large 
+        Taighde \'Eireann -- Research Ireland\\
+        Irish National Centre for Research Training in AI (CRT-AI)
+    \par}
+
+    \vspace*{\stretch{1}}
+
+    % --- Supervisors ---
+    {\large
+        \begin{tabular}{rl}
+            \textbf{Doctoral Supervisors}: & Dr.\ Supervisor1\\
+                                 & Dr.\ Supervisor2
+        \end{tabular}
+    \par}
+
+    % Leave extra space above the school and date.
+    \vspace*{\stretch{2}}
+
+    % --- Bottom line (date, school) ---
+    {\large
+        \begin{tabular}{m{0.5\textwidth} m{0.5\textwidth}}
+            Scoil na R\'iomheola\'iochta \hfill & \hfill \multirow{2}{*}{\thedate} \\
+            School of Computer Science %&
+        \end{tabular}
+    \par}
+
+    \end{center}
+
+    % Optional draft label
+    %\vfill\vfill{\scriptsize{Pre-examination draft version 1}}
+    
+\end{titlepage}

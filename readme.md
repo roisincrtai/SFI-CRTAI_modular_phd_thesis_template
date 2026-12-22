@@ -1,13 +1,16 @@
 # SFI-CRTAI PhD thesis templates
 
-Both versions start with **Introduction** and **Literature Review** and use the same chapter folders, front matter and bibliography.
+All three templates start with **Introduction** and **Literature Review** and share the same sample content, title page and logos.
 
 | Version | Main file | Chapter loading | Preview |
 | --- | --- | --- | --- |
 | Modular | [modular/thesis_main.tex](modular/thesis_main.tex) | `\subfile` from the `subfiles` package | [PDF](output/main.pdf) |
 | Monograph | [monograph/thesis_main.tex](monograph/thesis_main.tex) | Standard LaTeX `\input` | [PDF](output/monograph.pdf) |
+| Old template | [old-template/main.tex](old-template/main.tex) | Standard LaTeX `\include` and one `references.bib` | [PDF](output/old-template.pdf) |
 
 ## Edit the template
+
+For the old template, see the [editing and build instructions](old-template/README.md). The instructions below cover the modular and monograph versions.
 
 Choose one folder. Set the title, author and date in `thesis_main.tex` and the supervisors in `front_matter/title_page.tex`. The PDF author is in `thesis_packages.tex`. Check the declaration, publication records and authorship statement for further name placeholders.
 

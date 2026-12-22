@@ -1,0 +1,70 @@
+\chapter{Stochastic Dynamic Analysis of Lipschitz Continuity}
+\label{chapter:optimization_induced_dynamics}
+
+
+{
+\noindent\textbf{Copyright Disclaimer}. This chapter includes content adapted from the following article:
+\begin{enumerate}[itemsep=0em,topsep=0em]
+  \item \fullcite{luo2025lipschitz}
+\end{enumerate}
+\noindent Portions of the content are reused verbatim or with minor edits, in accordance with institutional guidelines and the policies of the relevant publishers. Permission from all co-authors has been obtained.
+
+\noindent\textbf{Authorship Statement}. This chapter is the result of collaborative research. Contributions from the authors are stated as below:
+\begin{enumerate}[itemsep=0em,topsep=0em,label=(\roman*)]
+  \item Author, affiliated with \textit{University of Galway -- Ireland} and \textit{Irish National Centre for Research Training in AI}, made the primary contributions, including conceptualization, theoretical analysis, drafting, \etc.
+
+  \item Dr. Supervisor1, affiliated with \textit{University of Galway -- Ireland} and \textit{Irish National Centre for Research Training in AI},  provided supervision, contributed to the refinement of the manuscript, offered academic guidance, and critically reviewed the content.
+  
+
+  \item Dr. Coauthor1, affiliated with \textit{Universit\'e Laval -- Canada}, \textit{Canada -- CIFAR AI Chair}, and \textit{Mila -- Qu\'ebec AI Institute}, contributed to the refinement of the manuscript, offered academic guidance, and critically reviewed the content.
+
+  \item Dr. Coauthor2, affiliated with \textit{University of Toronto - Canada}, and \textit{MBZUAI -- UAE}, contributed to the refinement of the manuscript, offered academic guidance, and critically reviewed the content.
+
+  \item Dr. Supervisor2, affiliated with \textit{University of Galway -- Ireland} and \textit{Irish National Centre for Research Training in AI},  provided supervision, contributed to the refinement of the manuscript, offered academic guidance, and critically reviewed the content.
+  
+\end{enumerate}
+I confirm that the contributions stated above accurately reflect the work I completed and the assistance provided by co-authors. All collaborators have reviewed, approved the manuscript to which they contributed, and consent to its inclusion in this thesis.
+
+
+}
+
+\chapterline
+
+{
+\noindent\textbf{Guiding Research Question.} This chapter addresses the secondary research question \textbf{(SRQ4) Stochastic Dynamic Analysis of Lipschitz Continuity}, in service of the primary research question --- \textbf{(RQ2) Training Dynamics}. Building on the analytic operator-norm Hessian formulation introduced in the previous chapter, and incorporating high-dimensional stochastic differential equations (SDEs), this chapter establishes --- to the best of our knowledge --- the first theoretical framework for modeling the temporal evolution of Lipschitz continuity in neural networks during training. The proposed framework is validated through numerical experiments with a convolutional neural network trained on CIFAR-10 and CIFAR-100 with multiple regularization configurations. It also offers theoretical insights into neural network behaviors, including near convergence dynamics, the role of hyper-parameters, and the impact of noisy supervision.
+
+\noindent\textbf{Reproducibility.}~~\url{https://anonymous.4open.science/r/lipschitz_dynamics_reproducibility-4721}
+
+}
+
+
+\begin{chapterabstract}
+Lipschitz continuity characterizes the worst-case sensitivity of neural networks to small input perturbations; yet its dynamics (\ie~temporal evolution) during training remains under-explored. We present a rigorous mathematical framework to model the temporal evolution of Lipschitz continuity during training with stochastic gradient descent (SGD). This framework leverages a system of stochastic differential equations (SDEs) to capture both deterministic and stochastic forces. Our theoretical analysis identifies three principal factors driving the evolution: (i) the projection of gradient flows, induced by the optimization dynamics, onto the operator-norm Jacobian of parameter matrices; (ii) the projection of gradient noise, arising from the randomness in mini-batch sampling, onto the operator-norm Jacobian; and (iii) the projection of the gradient noise onto the operator-norm Hessian of parameter matrices. Furthermore, our theoretical framework sheds light on such as how noisy supervision, parameter initialization, batch size, and mini‐batch sampling trajectories, among other factors, shape the evolution of the Lipschitz continuity of neural networks. Our experimental results demonstrate strong agreement between the theoretical implications and the observed behaviors. 
+\end{chapterabstract}
+
+\section{Introduction}
+
+
+% Introduction to robustness and Lipschitz continuity.
+\lettrine[lines=3]{R}{ecent} advancements in deep learning have led to models that excel across a broad range of domains, from vision to language. Their vulnerability to input perturbations remains a significant challenge for establishing trustworthy learning systems \citep{szegedy2013intriguing,goodfellow2014explaining,mkadry2017towards}. Lipschitz continuity (Definition~\ref{def:lipschitz_definition}) measures the worst-case sensitivity of the output of a network to small input perturbations. Furthermore, several fundamental properties, including robustness to perturbation \citep{luo2024interpreting} and generalization capability, are closely linked to network Lipschitz continuity \citep{shalev2014understanding,bartlett2017spectrally,yin2019rademacher,zhang2021understanding}. Networks with lower Lipschitz constants tend to be more resilient to input perturbations (\eg~adversarial perturbations) and exhibit improved generalization capabilities \citep{zhang2022rethinking,fazlyab2023certified,khromov2024some}. 
+
+
+\begin{definition}[Globally $K$-Lipschitz Continuous \citep{tao2006analysis,yosida2012functional}]
+\label{def:lipschitz_definition}
+Let $f: X \mapsto Y$ be a function, where $X \subseteq \mathbb{R}^d$ and $Y \subseteq \mathbb{R}^c$. The function $f$ is said to be \emph{globally $K$-Lipschitz continuous} if there exists a constant $K > 0$ such that:
+\begin{equation}
+    \|f(u) - f(v)\|_2 \leq K \|u - v\|_2, \quad \forall\, u, v \in X
+\end{equation}
+upper-bounds the function $f$.
+\end{definition}
+
+
+\section{Conclusions}
+xxx
+
+\newpage
+\begin{subappendices}
+\section{Appendix}
+\section{Some proofs}
+xxx
+\end{subappendices}

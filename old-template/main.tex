@@ -1,0 +1,114 @@
+\documentclass[a4paper,headinclude,footinclude]{book}
+
+% document packages
+\input{packages}
+
+% configure footer height
+\setlength{\footheight}{0.8cm}
+
+% fix long chapter titles
+\renewcommand\formatchapter[1]{
+  \setbox0=\hbox{\chapterNumber\thechapter\hspace{10pt}\vline\ }
+  \begin{minipage}[t]{\dimexpr\linewidth-\wd0-10pt\relax}
+  \raggedright\spacedallcaps{#1}
+  \end{minipage}
+}
+
+% csquotes: automatically add guillemets in quotes
+\renewcommand{\mkbegdispquote}[2]{\openautoquote}
+\renewcommand{\mkenddispquote}[2]{\closeautoquote#1#2}
+
+% macro definitions
+\newcommand{\frontMatter}[1]{front_matter/#1}
+\newcommand{\chapterPath}[1]{main_matter/#1}
+\newcommand{\figurePath}[1]{figures/#1}
+\newcommand{\appendixPath}[1]{appendices/#1}
+
+% handy macros for typing notes and ToDo reminders in bright colours
+\newcommand{\TODO}[1]{\textbf{\color{red}{[TODO: #1]}}}
+\newcommand{\NOTE}[1]{\textbf{\color{blue}{[NOTE: #1]}}}
+
+% enumeration item definitions
+\SetEnumitemKey{inline}{
+  label=(\arabic*)
+}
+\SetEnumitemKey{research-questions}{
+  label=\textbf{(RQ\arabic*)},
+  ref=(RQ\arabic*),
+  leftmargin=\widthof{\textbf{(RQ0)}}+\labelsep
+}
+\SetEnumitemKey{hypotheses}{
+  label=\textbf{(H\arabic*)},
+  ref=(H\arabic*),
+  leftmargin=\widthof{\textbf{(H0)}}+\labelsep
+}
+\SetEnumitemKey{noindent}{
+  leftmargin=*
+}
+
+% use one and a half line spacing
+\onehalfspacing
+
+% Set the title, author and submission date here.
+\title{Your Ph.D. thesis title}
+\author{Author}
+\date{September, 2025}
+%\date{\today}
+\hypersetup{pdftitle={\thetitle},pdfauthor={\theauthor}}
+
+\begin{document}
+
+% Use the modular cover's Times font and 12 pt sizing on this page only.
+\begingroup
+  \renewcommand{\rmdefault}{ptm}
+  \renewcommand{\normalsize}{\fontsize{12}{14.5}\selectfont}
+  \renewcommand{\large}{\fontsize{14.4}{18}\selectfont}
+  \renewcommand{\huge}{\fontsize{24.88}{30}\selectfont}
+  \setstretch{1.241}
+  \normalfont\normalsize
+  \setlength{\topskip}{12pt}
+  \setlength{\parskip}{0.75em}
+  \include{\frontMatter{titlepage}}
+\endgroup
+
+\include{\frontMatter{examiners}}
+\include{\frontMatter{citation}}
+\include{\frontMatter{frontispiece}}
+\include{\frontMatter{thesis_guidelines}}
+
+\frontmatter
+\include{\frontMatter{epigraph}}
+\include{\frontMatter{acknowledgements}}
+\include{\frontMatter{funding}}
+\include{\frontMatter{abstract}}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\listoftheorems[ignoreall, numwidth=3.5em, onlynamed={theorem},title=List of Theorems]
+\listoftheorems[ignoreall, numwidth=3.5em, onlynamed={lemma},title=List of Lemmas]
+\listoftheorems[ignoreall, numwidth=3.5em, onlynamed={proposition},title=List of Propositions]
+\listoftheorems[ignoreall, numwidth=3.5em, onlynamed={definition},title=List of Definitions]
+
+
+\include{\frontMatter{declaration}}
+\include{\frontMatter{list_of_publication}}
+
+
+\mainmatter
+% Allow extra flexibility for lines with long citations.
+\setlength{\emergencystretch}{1.5em}
+\include{\chapterPath{nomenclatures}}
+\printnomenclature
+
+\include{\chapterPath{introduction}}
+\include{\chapterPath{background}}
+\include{\chapterPath{research_chapter_one}}
+\include{\chapterPath{research_chapter_two}}
+\include{\chapterPath{research_chapter_three}}
+\include{\chapterPath{conclusions}}
+
+\backmatter
+\include{\chapterPath{bibliography}}
+\end{document}

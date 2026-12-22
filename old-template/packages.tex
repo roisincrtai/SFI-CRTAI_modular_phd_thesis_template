@@ -1,0 +1,149 @@
+% silence harmless warnings from hyperref
+\usepackage{silence}
+\WarningFilter{hyperref}{Option `hyperfootnotes'}
+\WarningFilter{hyperref}{Option `pdfpagelabels'}
+
+% main document packages and settings
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[hyphens]{url}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{subfig}
+\usepackage{calc}
+\usepackage{csquotes}
+\usepackage{titling}
+\usepackage[inline]{enumitem}
+\usepackage[toc,page]{appendix}
+\usepackage[
+  algoruled, linesnumbered,
+  nofillcomment,
+  algochapter,
+]{algorithm2e}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{siunitx}
+\usepackage{scrextend}
+\usepackage[
+  eulerchapternumbers,
+  eulermath,
+  subfig,
+  beramono,
+  pdfspacing,
+  floatperchapter,
+  dottedtoc
+]{classicthesis}
+\usepackage{arsclassica}
+\usepackage[  % check the README file about margins
+  left=3cm,
+  right=3cm,
+  top=3cm,
+  bottom=3cm,
+  heightrounded,
+]{geometry}
+
+% \usepackage[
+%   backend=biber,
+%   natbib=true,
+%   style=chicago-authordate,
+%   sortcites=true,
+%   giveninits=true,
+%   uniquename=init,
+%   minalphanames=3,
+%   maxalphanames=3,
+%   maxbibnames=12,
+%   minbibnames=12,
+%   maxcitenames=3,
+%   mincitenames=3,
+%   % you can disable some fields: doi=false, url=false, eprint=false
+% ]{biblatex}
+
+\usepackage[round]{natbib}
+\bibliographystyle{unsrtnat}
+
+\addto\extrasenglish{
+  \def\chapterautorefname{Chapter}
+}
+\usepackage{import}
+\usepackage{float}
+\usepackage{multirow}
+
+\usepackage{lscape}
+\usepackage{rotating}
+
+\usepackage{ragged2e}
+
+\usepackage{epigraph}
+\renewcommand{\epigraphsize}{\Large}
+\setlength\epigraphwidth{.75\textwidth}
+
+\usepackage{listings}
+%\usepackage[table,xcdraw]{xcolor}
+\usepackage{colortbl}
+\usepackage{tabularx}
+\usepackage{amsmath}
+
+% Environments used by the chapter text and nomenclature.
+\usepackage{amssymb,amsthm,mathrsfs,thmtools,changepage}
+\usepackage[english]{nomencl}
+% Anchor the contents link on the nomenclature page itself.
+\renewcommand{\nompreamble}{%
+  \phantomsection
+  \addcontentsline{toc}{chapter}{\nomname}%
+}
+\makenomenclature
+\usepackage{lettrine}
+\renewcommand{\LettrineFontHook}{\color[gray]{0.5}}
+\usepackage{xspace}
+\newcommand{\chapterline}{}
+\newcommand{\ie}{\emph{i.e.}\xspace}
+\newcommand{\eg}{\emph{e.g.}\xspace}
+\newcommand{\etc}{etc}
+\newcommand{\etal}{\emph{et al.}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newenvironment{chapterabstract}{
+  \section*{\centering\MakeUppercase{Abstract}}
+  %\medskip
+  \phantomsection
+  \addcontentsline{toc}{section}{Abstract} % add to TOC
+  \begin{adjustwidth}{1.5cm}{1.5cm}
+  %\small
+}{
+  \end{adjustwidth}
+}
+
+% Define a box for the suggested citation.
+\usepackage[most]{tcolorbox}
+\newtcolorbox{citebox}{
+  breakable,
+  enhanced,
+  frame hidden,
+  interior hidden,
+  size=minimal,
+  left skip=8pt,
+  borderline west={2pt}{-8pt}{lightgray}
+}
+
+\usepackage{bibentry} % Enables full citations in text
+
+% Initialize bibliography for full citations
+\nobibliography*
+
+% Define \fullcite for full references in the text.
+\newcommand{\fullcite}[1]{%
+  \begingroup
+    \nocite{#1}% Ensure the citation is included
+    \renewcommand{\bibname}{} % Hide bibliography header if needed
+    \bibentry{#1} % Extracts full citation
+  \endgroup
+}
