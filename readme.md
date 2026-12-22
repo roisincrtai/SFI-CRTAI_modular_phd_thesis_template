@@ -28,5 +28,3 @@ pdflatex -halt-on-error -jobname=main thesis_main.tex
 mkdir -p ../output
 cp main.pdf ../output/main.pdf
 ```
-
-The example text cites seven works with no matching BibTeX entry and refers to a chapter labelled `chapter:interpreting_global_robustness` that is absent from the source archive. These references appear as question marks in the previews.
